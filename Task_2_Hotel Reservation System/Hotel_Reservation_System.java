@@ -8,6 +8,8 @@ public class Hotel_Reservation_System {
     static int[] roomNumbers = {101, 102, 103, 104, 105};
     static String[] roomTypes = {"Standard", "Deluxe", "Suite", "Standard", "Deluxe"};
     static boolean[] roomAvailability = {true, true, true, true, true};
+    static String[] customerDetatails=new String[roomNumbers.length];
+
     static int n=roomNumbers.length;
 
     public static void main(String[] args) {
@@ -103,6 +105,11 @@ public class Hotel_Reservation_System {
 
          System.out.println("Enter Room Number to book: ");
                     int room = SC.nextInt();
+                    SC.nextLine();
+
+        
+                
+
                     boolean flag = true;
                     for (int i = 0; i <n; i++) {
 
@@ -110,10 +117,17 @@ public class Hotel_Reservation_System {
 
                             flag = false;
                             if (roomAvailability[i]) {
+
+                                System.out.println("Enter Your Name :");
+                                String name=SC.nextLine();
+
                                 System.out.println("Room booked successfully!");
                                 System.out.println("Room Number :" + roomNumbers[i]);
                                 System.out.println("Room Type :" + roomTypes[i]);
+                                System.out.println("Customer Name: "+name);
+                                customerDetatails[i]=name;
                                 roomAvailability[i] = false;
+
                                 break;
                             } else {
                                 System.out.println("Room " + roomNumbers[i] + " is already booked.");
@@ -133,6 +147,7 @@ public class Hotel_Reservation_System {
                         if(roomAvailability[i]==false){
                             flag2=false;
                             System.out.println("Room Number :"+roomNumbers[i]+" | Type :"+roomTypes[i]);
+                            System.out.println("Customer Name: "+customerDetatails[i]);
                         }
                     }
                      if (flag2) {
@@ -154,6 +169,7 @@ public class Hotel_Reservation_System {
                                 roomAvailability[i]=true;
                                 System.out.println("Reservation cancelled successfully!");
                                 System.out.println("Room Number :"+roomNumbers[i]);
+                                customerDetatails[i]=null;
                             }else{
                                 System.out.println("Room "+roomNumbers[i]+" has no active booking.");
                             }
