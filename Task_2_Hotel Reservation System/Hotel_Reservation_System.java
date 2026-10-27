@@ -68,34 +68,40 @@ public class Hotel_Reservation_System {
 
     static int menu() {
 
-        System.out.println();
-        System.out.println("--------------- MAIN MENU ---------------");
-        System.out.println("1. View All Rooms");
-        System.out.println("2. Search Available Rooms");
-        System.out.println("3. Book a Room");
-        System.out.println("4. View Booking Details");
-        System.out.println("5. Cancel Reservation");
-        System.out.println("6. Exit");
-        System.out.println("------------------------------------------");
-        System.out.print("Enter your choice: ");
-        if(SC.hasNextInt()){
-             int n = SC.nextInt();
-            return n;
+        int n;
 
-        }else {
-             SC.nextLine();
-            System.out.println("chose valid number");
-            return menu();
+        while (true) {
+            System.out.println();
+            System.out.println("--------------- MAIN MENU ---------------");
+            System.out.println("1. View All Rooms");
+            System.out.println("2. Search Available Rooms");
+            System.out.println("3. Book a Room");
+            System.out.println("4. View Booking Details");
+            System.out.println("5. Cancel Reservation");
+            System.out.println("6. Exit");
+            System.out.println("------------------------------------------");
+            System.out.print("Enter your choice: ");
+            if (SC.hasNextInt()) {
+                n = SC.nextInt();
+                return n;
+
+            } else {
+                SC.nextLine();
+                System.out.println("chose valid number");
+                continue;
+            }
+
         }
-       
+
     }
 
     static void viewallrooms() {
 
         System.out.println("----- ALL HOTEL ROOMS -----");
+        System.out.println();
 
         for (int i = 0; i < n; i++) {
-            System.out.println("Room Number: " + roomNumbers[i] + " | Type : " + roomTypes[i] + " | Available: "
+            System.out.println("Room Number: " + roomNumbers[i] + " | Type : " + roomTypes[i] + " | "+"Available: "
                     + roomAvailability[i]);
         }
     }
@@ -137,24 +143,34 @@ public class Hotel_Reservation_System {
                     flag = false;
                     if (roomAvailability[i]) {
 
-                        System.out.print("Enter Your Name :");
-                        String name = SC.nextLine();
+                        while (true) {
+                            System.out.print("Enter Your Name :");
+                            String name = SC.nextLine();
 
-                        int id = nextBookingId;
-                        bookingIds[i] = id;
-                        nextBookingId++;
+                            if (name.isBlank()) {
 
-                        System.out.println("");
-                        System.err.println("--------------------------------");
-                        System.out.println("Room booked successfully!");
-                        System.out.println("Booking ID: " + bookingIds[i]);
-                        System.out.println("Room Number :" + roomNumbers[i]);
-                        System.out.println("Room Type :" + roomTypes[i]);
-                        System.out.println("Customer Name: " + name);
-                        customerDetatails[i] = name;
-                        roomAvailability[i] = false;
+                                System.out.println("Please enter your name.");
 
-                        break;
+                                continue;
+                            } else {
+
+                                int id = nextBookingId;
+                                bookingIds[i] = id;
+                                nextBookingId++;
+
+                                System.out.println("");
+                                System.err.println("--------------------------------");
+                                System.out.println("Room booked successfully!");
+                                System.out.println("Booking ID: " + bookingIds[i]);
+                                System.out.println("Room Number :" + roomNumbers[i]);
+                                System.out.println("Room Type :" + roomTypes[i]);
+                                System.out.println("Customer Name: " + name);
+                                customerDetatails[i] = name;
+                                roomAvailability[i] = false;
+
+                                break;
+                            }
+                        }
                     } else {
                         System.out.println();
                         System.out.println("Room " + roomNumbers[i] + " is already booked.");
@@ -194,26 +210,38 @@ public class Hotel_Reservation_System {
     static void cancelReservation() {
 
         System.out.println("");
-        System.out.println("------ CANCEL RESERVATION ------");
-        System.out.println("");
-        System.out.println("1. Cancel using Room Number");
-        System.out.println("2. Cancel using Booking ID");
-        System.out.println("");
-        System.out.print("Choose cancellation method:");
-        int choice = SC.nextInt();
 
-        switch (choice) {
-            case 1:
-                cancelwithRoom();
+        while (true) {
+            System.out.println("------ CANCEL RESERVATION ------");
+            System.out.println("");
+            System.out.println("1. Cancel using Room Number");
+            System.out.println("2. Cancel using Booking ID");
+            System.out.println("");
+            System.out.print("Choose cancellation method:");
+
+            if (SC.hasNextInt()) {
+                int choice = SC.nextInt();
+
+                switch (choice) {
+                    case 1:
+                        cancelwithRoom();
+                        break;
+
+                    case 2:
+                        cancelwithID();
+                        break;
+                    default:
+                        System.out.println();
+                        System.out.println("Please select right option");
+                        System.err.println();
+                        continue;
+                }
                 break;
 
-            case 2:
-                cancelwithID();
-                break;
-            default:
-                System.out.println();
-                System.out.println("Please select right option");
-                System.err.println();
+            } else {
+                SC.nextLine();
+                System.out.println("Invalid input.");
+            }
         }
 
     }
@@ -223,33 +251,39 @@ public class Hotel_Reservation_System {
         boolean flag3 = true;
         System.out.println("");
         System.out.print("Enter Room Number to cancel:");
-        int cencel = SC.nextInt();
-        System.err.println();
 
-        for (int i = 0; i < n; i++) {
-            if (roomNumbers[i] == cencel) {
+        if (SC.hasNextInt()) {
+            int cencel = SC.nextInt();
+            System.out.println();
 
-                if (!roomAvailability[i]) {
+            for (int i = 0; i < n; i++) {
+                if (roomNumbers[i] == cencel) {
 
-                    roomAvailability[i] = true;
-                    System.err.println("--------------------------------");
-                    System.out.println("Reservation cancelled successfully!");
-                    System.out.println("Room Number :" + roomNumbers[i]);
-                    System.out.println("Booking ID: " + bookingIds[i]);
-                    System.out.println("Customer Name :" + customerDetatails[i]);
-                    customerDetatails[i] = null;
-                    bookingIds[i] = 0;
-                    System.out.println("");
-                } else {
-                    System.out.println("Room " + roomNumbers[i] + " has no active booking.");
+                    if (!roomAvailability[i]) {
+
+                        roomAvailability[i] = true;
+                        System.err.println("--------------------------------");
+                        System.out.println("Reservation cancelled successfully!");
+                        System.out.println("Room Number :" + roomNumbers[i]);
+                        System.out.println("Booking ID: " + bookingIds[i]);
+                        System.out.println("Customer Name :" + customerDetatails[i]);
+                        customerDetatails[i] = null;
+                        bookingIds[i] = 0;
+                        System.out.println("");
+                    } else {
+                        System.out.println("Room " + roomNumbers[i] + " has no active booking.");
+                    }
+
+                    flag3 = false;
+                    break;
                 }
-
-                flag3 = false;
-                break;
             }
-        }
-        if (flag3) {
-            System.out.println("Invalid room number.");
+            if (flag3) {
+                System.out.println("Invalid room number.");
+            }
+        } else {
+            SC.nextLine();
+            System.out.println("Enter a Valid Room  Number....");
         }
     }
 
@@ -258,32 +292,38 @@ public class Hotel_Reservation_System {
         boolean flag4 = true;
         System.out.println("");
         System.out.print("Enter Booking ID to cancel: ");
-        int bookid = SC.nextInt();
-        System.out.println();
 
-        for (int i = 0; i < n; i++) {
-            if ((bookingIds[i] == bookid) && (bookid > 0)) {
+        if (SC.hasNextInt()) {
+            int bookid = SC.nextInt();
+            System.out.println();
 
-                if (!roomAvailability[i]) {
+            for (int i = 0; i < n; i++) {
+                if ((bookingIds[i] == bookid) && (bookid > 0)) {
 
-                    roomAvailability[i] = true;
-                    System.err.println("--------------------------------");
-                    System.out.println("Reservation cancelled successfully!");
-                    System.out.println("Booking ID :" + bookingIds[i]);
-                    System.out.println("Room Number :" + roomNumbers[i]);
-                    customerDetatails[i] = null;
-                    bookingIds[i] = 0;
-                    System.out.println("");
+                    if (!roomAvailability[i]) {
+
+                        roomAvailability[i] = true;
+                        System.err.println("--------------------------------");
+                        System.out.println("Reservation cancelled successfully!");
+                        System.out.println("Booking ID :" + bookingIds[i]);
+                        System.out.println("Room Number :" + roomNumbers[i]);
+                        customerDetatails[i] = null;
+                        bookingIds[i] = 0;
+                        System.out.println("");
+                    }
+                    flag4 = false;
+                    break;
                 }
-                flag4 = false;
-                break;
             }
-        }
-        if (flag4) {
-            System.out.println("Invalid Booking ID or no active reservation found.");
-        }
+            if (flag4) {
+                System.out.println("Invalid Booking ID or no active reservation found.");
+            }
 
-        System.out.println("");
+            System.out.println("");
+        } else {
+            SC.nextLine();
+            System.out.println("Please Enter a Valid Booking Id...");
+        }
     }
 
 }
