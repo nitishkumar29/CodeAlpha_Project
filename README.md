@@ -5,7 +5,7 @@ This repository contains Java projects developed as part of my CodeAlpha interns
 ## Projects
 
 ### 1. Student Grade Tracker
-A Java console-based application for managing student grades and calculating academic performance.
+A Java console application that reads student scores and shows the average, highest and lowest score.
 
 **Folder:** `Task_1_Student Grade Tracker/`
 
