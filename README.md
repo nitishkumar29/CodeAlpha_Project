@@ -16,7 +16,7 @@ A Java console-based application for viewing rooms, searching room availability,
 
 ## Technologies Used
 - Java
-- Object-Oriented Programming fundamentals
+- Arrays, methods, loops and input validation
 - Git and GitHub
 
 ## Author
