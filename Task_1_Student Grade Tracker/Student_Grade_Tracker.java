@@ -24,7 +24,7 @@ public class Student_Grade_Tracker {
     return max;
   }
 
-  // Method Created for Get Max Score in the Students
+  // Method Created for Get Min Score in the Students
   public static int min(int[] score) {
 
     int min = Integer.MAX_VALUE;
@@ -60,12 +60,12 @@ public class Student_Grade_Tracker {
     System.out.println("          STUDENT SUMMARY");
     System.out.println("========================================");
 
-    // For knowing how much studnet's we want to enter
+    // For knowing how many students we want to enter
     System.out.print("Enter number of students:");
     int num = sc.nextInt();
     sc.nextLine();
 
-    // Memeory Allocated for Student name & for theirs Score by the Help of ARRAY
+    // Memory Allocated for Student name & for their Score with the help of ARRAY
     int[] score = new int[num];
     String[] name = new String[num];
 
