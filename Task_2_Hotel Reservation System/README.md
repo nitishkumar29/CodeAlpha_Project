@@ -68,6 +68,30 @@ After running the program, select an option from the main menu:
 
 Follow the on-screen instructions to perform the required operation.
 
+## 🖥️ Sample Output
+
+Booking room 102 and then viewing the booking (menu trimmed):
+
+```text
+Enter your choice: 3
+
+Enter Room Number to book: 102
+Enter Your Name :Rahul
+
+--------------------------------
+Room booked successfully!
+Booking ID: 1001
+Room Number :102
+Room Type :Deluxe
+Customer Name: Rahul
+
+Enter your choice: 4
+--------------------------------
+Booking ID: 1001
+Room Number :102 | Type :Deluxe
+Customer Name: Rahul
+```
+
 ## 🧪 Input Validation
 
 The application includes validation for common user input errors, such as:
