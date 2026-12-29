@@ -32,13 +32,13 @@ A simple **Hotel Reservation System built using Java** as part of the CodeAlpha 
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-github-repository-url>
+git clone https://github.com/nitishkumar29/CodeAlpha_Project.git
 ```
 
 ### 2. Open the Project Folder
 
 ```bash
-cd <your-project-folder>
+cd "CodeAlpha_Project/Task_2_Hotel Reservation System"
 ```
 
 ### 3. Compile the Java File
